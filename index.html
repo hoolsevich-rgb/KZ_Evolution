@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GO Evolv — KZ серверы CS:GO | Tier 1–3, Tier 4–6, KZ карты CS:GO</title>
+  <meta name="description" content="GO Evolv — каталог KZ серверов CS:GO для РФ и СНГ. Tier 1–3 для новичков, Tier 4–6 для уверенных игроков, KZ карты CS:GO, новости проекта и Discord." />
+  <meta name="keywords" content="kz серверы csgo, сервера kz ксго, kz карты csgo, kz maps csgo, csgo kz servers, kz сервер для новичков ксго" />
+  <meta name="theme-color" content="#0a1120" />
+  <meta property="og:title" content="GO Evolv — KZ серверы CS:GO" />
+  <meta property="og:description" content="Каталог KZ серверов CS:GO для РФ и СНГ: Tier 1–3, Tier 4–6, KZ карты и новости проекта." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <style>
+    :root {
+      --bg: #050913;
+      --panel: rgba(255,255,255,0.05);
+      --panel-2: rgba(255,255,255,0.03);
+      --stroke: rgba(255,255,255,0.10);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #3b82f6;
+      --blue-2: #60a5fa;
+      --cyan: #66c0f4;
+      --green: #22c55e;
+      --shadow: 0 20px 60px rgba(0,0,0,.28);
+      --radius: 28px;
+      --container: 1280px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(59,130,246,.14), transparent 26%),
+        radial-gradient(circle at top right, rgba(102,192,244,.10), transparent 24%),
+        radial-gradient(circle at center top, #132449 0%, #0a1120 34%, #050913 100%);
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(calc(100% - 32px), var(--container)); margin: 0 auto; }
+    .section { margin-top: 44px; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(2, 6, 23, 0.76);
+      border-bottom: 1px solid var(--stroke);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 44px; height: 44px; display: grid; place-items: center;
+      border-radius: 16px; font-weight: 900; letter-spacing: .18em;
+      color: #bfdbfe; background: rgba(59,130,246,.12); border: 1px solid rgba(96,165,250,.22);
+    }
+    .brand-title { font-weight: 800; font-size: 18px; }
+    .brand-sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .nav { display: flex; align-items: center; gap: 22px; color: #cbd5e1; }
+    .nav a:hover { color: white; }
+    .actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); background: rgba(255,255,255,.08); }
+    .btn-primary { background: linear-gradient(180deg, #3b82f6, #2563eb); border-color: rgba(96,165,250,.32); box-shadow: 0 16px 34px rgba(37,99,235,.30); }
+    .btn-primary:hover { background: linear-gradient(180deg, #4a8df6, #2563eb); }
+    .btn-steam {
+      border-color: rgba(102,192,244,.28);
+      background: linear-gradient(180deg, rgba(102,192,244,.18), rgba(15,23,42,.42));
+      box-shadow: 0 12px 28px rgba(34,211,238,.08);
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border-radius: 34px;
+      padding: 42px;
+      box-shadow: var(--shadow);
+      margin-top: 24px;
+    }
+    .hero:before, .hero:after {
+      content: "";
+      position: absolute; border-radius: 999px; filter: blur(60px);
+      pointer-events: none;
+    }
+    .hero:before { width: 220px; height: 220px; left: -60px; top: -20px; background: rgba(59,130,246,.14); }
+    .hero:after { width: 260px; height: 260px; right: -50px; top: 20px; background: rgba(102,192,244,.10); }
+    .eyebrow {
+      display: inline-flex; align-items: center;
+      padding: 8px 12px; border-radius: 999px;
+      border: 1px solid rgba(96,165,250,.22);
+      background: rgba(59,130,246,.10);
+      color: #93c5fd; font-size: 12px;
+    }
+    h1 { font-size: clamp(38px, 6vw, 72px); line-height: 1.03; margin: 18px 0 0; letter-spacing: -.04em; max-width: 1100px; }
+    .hero p {
+      margin: 20px 0 0; max-width: 900px; color: #cbd5e1; font-size: 20px; line-height: 1.7;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 32px; }
+    .stat {
+      border: 1px solid var(--stroke);
+      border-radius: 24px;
+      background: rgba(2,6,23,.38);
+      padding: 18px;
+      backdrop-filter: blur(10px);
+    }
+    .stat-label { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #64748b; }
+    .stat-value { font-size: 28px; font-weight: 900; margin-top: 10px; }
+    .stat-note { color: var(--muted); font-size: 14px; margin-top: 8px; line-height: 1.5; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
+    .section-head h2 { margin: 0; font-size: 40px; letter-spacing: -.03em; }
+    .section-head p { margin: 8px 0 0; color: var(--muted); max-width: 880px; line-height: 1.7; }
+    .filters { display: grid; grid-template-columns: 1.2fr .8fr .8fr; gap: 12px; }
+    .input, .select {
+      width: 100%; border: 1px solid var(--stroke); color: var(--text); background: rgba(255,255,255,.05);
+      padding: 14px 16px; border-radius: 18px; outline: none;
+    }
+    .input::placeholder { color: #64748b; }
+    .server-group {
+      border: 1px solid var(--stroke);
+      background: var(--panel);
+      border-radius: 30px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-top: 18px;
+    }
+    .group-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    .group-top h3 { margin: 0; font-size: 30px; }
+    .group-top p { margin: 6px 0 0; color: var(--muted); }
+    .badge {
+      border: 1px solid rgba(96,165,250,.22);
+      background: rgba(59,130,246,.10);
+      color: #93c5fd;
+      padding: 8px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      white-space: nowrap;
+    }
+    .badge-violet { border-color: rgba(167,139,250,.18); background: rgba(139,92,246,.10); color: #c4b5fd; }
+    .badge-warn { border-color: rgba(251,191,36,.20); background: rgba(245,158,11,.10); color: #fcd34d; }
+    .servers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .server-card {
+      overflow: hidden; border: 1px solid var(--stroke); border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow: 0 18px 48px rgba(0,0,0,.20);
+      transition: .18s ease;
+    }
+    .server-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.16); }
+    .server-cover {
+      position: relative; height: 220px;
+      background:
+        linear-gradient(180deg, transparent 8%, rgba(2,6,23,.30) 62%, rgba(2,6,23,.82) 100%),
+        radial-gradient(circle at top left, rgba(255,255,255,.14), transparent 36%),
+        var(--cover, linear-gradient(135deg, rgba(59,130,246,.28), rgba(15,23,42,.18)));
+      background-position: center;
+      background-size: cover;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .server-overlay-top {
+      position: absolute; top: 14px; left: 14px; right: 14px; display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .chip {
+      border-radius: 999px; padding: 8px 12px; font-size: 12px; font-weight: 800;
+      border: 1px solid rgba(255,255,255,.10); background: rgba(2,6,23,.36); backdrop-filter: blur(8px);
+    }
+    .chip-green { border-color: rgba(34,197,94,.24); background: rgba(34,197,94,.12); color: #86efac; }
+    .chip-blue { border-color: rgba(96,165,250,.22); background: rgba(59,130,246,.12); color: #93c5fd; }
+    .server-overlay-bottom {
+      position: absolute; bottom: 14px; left: 14px; right: 14px; display: flex; align-items: end; justify-content: space-between; gap: 16px;
+    }
+    .map-eyebrow { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: rgba(226,232,240,.80); }
+    .map-title { margin-top: 8px; font-size: 30px; font-weight: 900; letter-spacing: -.03em; }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
+      border: 1px solid rgba(255,255,255,.10); background: rgba(2,6,23,.32); color: #e2e8f0;
+      padding: 8px 12px; border-radius: 999px; font-size: 12px;
+      backdrop-filter: blur(8px);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); display: inline-block; }
+    .region-box {
+      border: 1px solid rgba(255,255,255,.10); background: rgba(2,6,23,.36);
+      border-radius: 20px; padding: 12px 14px; backdrop-filter: blur(8px); min-width: 104px; text-align: right;
+    }
+    .region-box small { display: block; color: #94a3b8; text-transform: uppercase; letter-spacing: .18em; font-size: 10px; }
+    .region-box strong { display: block; margin-top: 8px; font-size: 14px; }
+    .server-body { padding: 18px; }
+    .server-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+    .server-head h4 { margin: 0; font-size: 24px; }
+    .server-head p { margin: 6px 0 0; color: var(--muted); }
+    .ping-box {
+      border: 1px solid var(--stroke); background: rgba(2,6,23,.34); border-radius: 18px; padding: 12px 14px; text-align: right;
+    }
+    .ping-box small { display: block; text-transform: uppercase; letter-spacing: .18em; color: #64748b; font-size: 10px; }
+    .ping-box strong { display: block; margin-top: 8px; font-size: 15px; }
+    .connect-box {
+      margin-top: 14px; border: 1px solid var(--stroke); background: rgba(2,6,23,.38); border-radius: 22px; padding: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .connect-box small { display: block; text-transform: uppercase; letter-spacing: .18em; color: #64748b; font-size: 10px; }
+    .connect-box strong { display: block; margin-top: 8px; font-size: 18px; letter-spacing: .04em; }
+    .meta-grid { margin-top: 14px; display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+    .meta {
+      background: rgba(2,6,23,.34); border-radius: 18px; padding: 12px;
+    }
+    .meta div:first-child { color: #64748b; font-size: 13px; }
+    .meta div:last-child { margin-top: 8px; font-weight: 800; }
+    .card-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .card-actions .btn { flex: 1; justify-content: center; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .panel {
+      border: 1px solid var(--stroke); background: var(--panel); border-radius: 30px; padding: 22px; box-shadow: var(--shadow);
+    }
+    .panel h2, .panel h3 { margin: 0; }
+    .panel p { color: #cbd5e1; line-height: 1.75; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .tag { background: rgba(2,6,23,.34); border: 1px solid var(--stroke); color: #cbd5e1; padding: 10px 12px; border-radius: 999px; font-size: 14px; }
+    .steps { margin-top: 14px; display: grid; gap: 12px; }
+    .step { background: rgba(2,6,23,.34); border-radius: 20px; padding: 16px; color: #cbd5e1; }
+    .news-grid, .faq-grid, .contact-grid { display: grid; gap: 16px; }
+    .news-grid { grid-template-columns: repeat(3, 1fr); }
+    .faq-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-grid { grid-template-columns: repeat(2, 1fr); }
+    .news-card, .faq-card, .contact-card {
+      border: 1px solid var(--stroke); background: var(--panel); border-radius: 28px; padding: 22px; box-shadow: var(--shadow);
+    }
+    .news-card small { color: #93c5fd; text-transform: uppercase; letter-spacing: .18em; }
+    .news-card h3, .faq-card h3 { margin: 10px 0 0; font-size: 24px; }
+    .news-card p, .faq-card p { color: #cbd5e1; line-height: 1.75; }
+    .contact-card strong { display: block; color: #94a3b8; font-size: 14px; }
+    .contact-card span { display: block; margin-top: 10px; font-size: 20px; font-weight: 800; }
+    .footer {
+      margin: 40px 0 24px; color: #94a3b8; text-align: center; line-height: 1.7; font-size: 14px;
+    }
+    @media (max-width: 1180px) {
+      .servers, .news-grid { grid-template-columns: 1fr 1fr; }
+      .stat-grid, .two-col, .contact-grid { grid-template-columns: 1fr 1fr; }
+      .nav { display: none; }
+    }
+    @media (max-width: 820px) {
+      .hero { padding: 26px; }
+      .topbar-inner { align-items: start; flex-direction: column; }
+      .actions { width: 100%; }
+      .actions .btn { flex: 1; justify-content: center; }
+      .filters, .servers, .stat-grid, .two-col, .news-grid, .faq-grid, .contact-grid { grid-template-columns: 1fr; }
+      .section-head, .group-top, .server-overlay-bottom, .server-head, .connect-box { flex-direction: column; align-items: start; }
+      .region-box, .ping-box { text-align: left; }
+      .card-actions { flex-direction: column; }
+      .card-actions .btn { width: 100%; }
+      .meta-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 38px; }
+      .hero p { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">GO</div>
+        <div>
+          <div class="brand-title">GO Evolv</div>
+          <div class="brand-sub">CS:GO community project</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#servers">Серверы</a>
+        <a href="#maps">KZ карты CS:GO</a>
+        <a href="#news">Новости</a>
+        <a href="#contacts">Контакты</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="actions">
+        <a class="btn" href="#contacts">Discord</a>
+        <a class="btn btn-primary" href="#servers">Играть</a>
+        <a class="btn btn-steam" href="#">Войти через Steam</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">GO Evolv — бренд проекта • KZ Evolution — текущее KZ направление</div>
+      <h1>KZ серверы CS:GO для РФ и СНГ — понятный каталог серверов, карт и tier по сложности</h1>
+      <p>GO Evolv — это CS:GO проект, где сейчас основной упор идёт на KZ Evolution. У нас собраны KZ серверы CS:GO, сервера KZ ксго для новичков и игроков средней сложности, а также KZ карты CS:GO с удобным делением на Tier 1–3 и Tier 4–6.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#servers">Подключиться</a>
+        <a class="btn" href="#servers">Список серверов</a>
+        <a class="btn btn-steam" href="#">Войти через Steam</a>
+        <a class="btn" href="#contacts">Группа Discord</a>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><div class="stat-label">Серверов</div><div class="stat-value">6 live</div><div class="stat-note">Отдельные IP:PORT у каждого сервера</div></div>
+        <div class="stat"><div class="stat-label">Tier</div><div class="stat-value">1–3 / 4–6</div><div class="stat-note">Понятное деление по сложности</div></div>
+        <div class="stat"><div class="stat-label">Регион</div><div class="stat-value">RU / СНГ</div><div class="stat-note">Фокус на русскоязычную аудиторию</div></div>
+        <div class="stat"><div class="stat-label">Фокус</div><div class="stat-value">KZ сейчас</div><div class="stat-note">С заделом на рост проекта дальше</div></div>
+      </div>
+    </section>
+
+    <section id="servers" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Список серверов</h2>
+          <p>Главный блок сайта: KZ серверы CS:GO с делением по tier. Здесь игрок сразу понимает, куда ему заходить — на лёгкие сервера KZ ксго или на более сложные.</p>
+        </div>
+        <div class="filters">
+          <input class="input" id="searchInput" type="text" placeholder="Поиск сервера или карты" />
+          <select class="select" id="tierFilter">
+            <option value="all">Все tier</option>
+            <option value="Tier 1–3">Tier 1–3</option>
+            <option value="Tier 4–6">Tier 4–6</option>
+            <option value="Hard">Hard</option>
+          </select>
+          <select class="select" id="modeFilter">
+            <option value="all">Все режимы</option>
+            <option value="Vanilla">Vanilla</option>
+            <option value="SimpleKZ">SimpleKZ</option>
+            <option value="KZTimer">KZTimer</option>
+          </select>
+        </div>
+      </div>
+      <div class="server-group">
+        <div class="group-top">
+          <div><h3>Tier 1–3</h3><p>KZ серверы CS:GO для новичков, входа в режим и комфортного старта.</p></div>
+          <div class="badge">Новичкам</div>
+        </div>
+        <div class="servers" id="tier13List"></div>
+      </div>
+      <div class="server-group">
+        <div class="group-top">
+          <div><h3>Tier 4–6</h3><p>Сервера KZ ксго для игроков, которые уже уверенно двигаются и хотят выше сложность.</p></div>
+          <div class="badge badge-violet">Средняя сложность</div>
+        </div>
+        <div class="servers" id="tier46List"></div>
+      </div>
+      <div class="server-group">
+        <div class="group-top">
+          <div><h3>Hard</h3><p>Хард-направление обсуждается. Сначала добиваем основу: KZ серверы для Tier 1–3 и Tier 4–6, нормальную ротацию KZ карт CS:GO и живую аудиторию.</p></div>
+          <div class="badge badge-warn">Скоро / под вопросом</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <div class="panel" id="maps">
+        <h2>KZ карты CS:GO</h2>
+        <p>На сайте должен быть отдельный блок и отдельная страница под KZ карты CS:GO. Это важно и для игроков, и для поиска по запросам вроде «KZ карты ксго», «KZ maps CSGO» и «карты KZ CS:GO для новичков».</p>
+        <div class="tag-row">
+          <span class="tag">kz maps csgo</span>
+          <span class="tag">kz карты ксго</span>
+          <span class="tag">сервера kz ксго</span>
+          <span class="tag">kz серверы csgo</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Как начать играть</h2>
+        <div class="steps">
+          <div class="step">1. Открой CS:GO и включи консоль.</div>
+          <div class="step">2. Выбери KZ сервер по tier: Tier 1–3 или Tier 4–6.</div>
+          <div class="step">3. Скопируй IP, зайди на сервер и начинай ставить рекорды.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="news" class="section">
+      <div class="section-head"><div><h2>Новости и статус проекта</h2><p>Этот блок показывает, что проект живой: что уже запущено, что в разработке и куда движется GO Evolv.</p></div></div>
+      <div class="news-grid">
+        <article class="news-card"><small>Апрель 2026</small><h3>Серверы Tier 1–3 уже в работе</h3><p>Основной упор сейчас на удобный вход для новичков: понятные карты, стабильный онлайн и быстрый коннект.</p><a class="btn" href="#">Подробнее</a></article>
+        <article class="news-card"><small>План</small><h3>Готовим пул серверов Tier 4–6</h3><p>Следующий шаг — средняя сложность, более плотная ротация карт и расширение списка серверов.</p><a class="btn" href="#">Подробнее</a></article>
+        <article class="news-card"><small>В разработке</small><h3>Hard-направление пока под вопросом</h3><p>Ниша узкая, поэтому сначала добиваем основной KZ-пул и собираем живое комьюнити.</p><a class="btn" href="#">Подробнее</a></article>
+      </div>
+    </section>
+
+    <section id="contacts" class="section two-col">
+      <div class="panel">
+        <h2>Контакты и комьюнити</h2>
+        <p>Чтобы проекту доверяли, на главной должен быть живой контактный блок: Discord, новости, статус серверов и понятная точка входа в комьюнити GO Evolv.</p>
+        <div class="contact-grid">
+          <div class="contact-card"><strong>Discord</strong><span>discord.gg/goevolv</span></div>
+          <div class="contact-card"><strong>Telegram</strong><span>@goevolv</span></div>
+          <div class="contact-card"><strong>Email</strong><span>team@goevolv.gg</span></div>
+          <div class="contact-card"><strong>Мониторинги</strong><span>KZ Evolution #1–#6</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Интеграция позже</h2>
+        <p>На следующем этапе сюда можно подтянуть реальные данные с серверов: онлайн, карта, слоты, статусы, ротацию и дальше — профили, статистику и вход через Steam.</p>
+        <div class="steps">
+          <div class="step">• Текущий онлайн и карта по каждому серверу</div>
+          <div class="step">• Список KZ карт и tier по серверам</div>
+          <div class="step">• Позже — профили игроков, статистика и авторизация</div>
+        </div>
+        <div style="margin-top:16px"><a class="btn btn-steam" href="#">Войти через Steam</a></div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="section-head"><div><h2>FAQ</h2></div></div>
+      <div class="faq-grid">
+        <div class="faq-card"><h3>Что такое GO Evolv?</h3><p>Это бренд проекта. Сейчас основной фокус — KZ Evolution, дальше можно масштабироваться в другие направления CS:GO.</p></div>
+        <div class="faq-card"><h3>Что такое KZ Evolution?</h3><p>Это текущее KZ-направление проекта GO Evolv — серверы с делением по tier и удобным входом для игроков.</p></div>
+        <div class="faq-card"><h3>Какие запросы закрывает сайт?</h3><p>KZ серверы CS:GO, сервера KZ ксго, KZ карты CS:GO, серверы для новичков и игроков средней сложности.</p></div>
+        <div class="faq-card"><h3>Нужен ли Steam вход?</h3><p>Нет, на старте необязательно. Его можно подключить позже вместе с профилями и статистикой.</p></div>
+      </div>
+    </section>
+
+    <div class="footer">GO Evolv © 2026 · Сайт-витрина и каталог KZ серверов CS:GO для РФ и СНГ.</div>
+  </main>
+
+  <script>
+    const mapImages = {
+      'kz_beginnerblock': 'https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop',
+      'kz_communityjump': 'https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200&auto=format&fit=crop',
+      'kz_skytower': 'https://images.unsplash.com/photo-1511882150382-421056c89033?q=80&w=1200&auto=format&fit=crop',
+      'kz_dejavu': 'https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=1200&auto=format&fit=crop',
+      'kz_variety_fix': 'https://images.unsplash.com/photo-1517466787929-bc90951d0974?q=80&w=1200&auto=format&fit=crop',
+      'kz_precision': 'https://images.unsplash.com/photo-1560253023-3ec5d502959f?q=80&w=1200&auto=format&fit=crop'
+    };
+
+    const servers = [
+      { name: 'KZ Evolution #1', tier: 'Tier 1–3', map: 'kz_beginnerblock', online: '22/32', region: 'RU/EU', ping: '18 ms', mode: 'Vanilla', connect: '185.9.145.159:27015' },
+      { name: 'KZ Evolution #2', tier: 'Tier 1–3', map: 'kz_communityjump', online: '17/32', region: 'RU/EU', ping: '24 ms', mode: 'SimpleKZ', connect: '185.9.145.159:27016' },
+      { name: 'KZ Evolution #3', tier: 'Tier 1–3', map: 'kz_skytower', online: '13/32', region: 'RU/EU', ping: '21 ms', mode: 'Vanilla', connect: '185.9.145.159:27017' },
+      { name: 'KZ Evolution #4', tier: 'Tier 4–6', map: 'kz_dejavu', online: '11/32', region: 'RU/EU', ping: '26 ms', mode: 'KZTimer', connect: '185.9.145.159:27018' },
+      { name: 'KZ Evolution #5', tier: 'Tier 4–6', map: 'kz_variety_fix', online: '9/32', region: 'RU/EU', ping: '23 ms', mode: 'Vanilla', connect: '185.9.145.159:27019' },
+      { name: 'KZ Evolution #6', tier: 'Tier 4–6', map: 'kz_precision', online: '6/32', region: 'RU/EU', ping: '28 ms', mode: 'SimpleKZ', connect: '185.9.145.159:27020' }
+    ];
+
+    const tier13List = document.getElementById('tier13List');
+    const tier46List = document.getElementById('tier46List');
+    const searchInput = document.getElementById('searchInput');
+    const tierFilter = document.getElementById('tierFilter');
+    const modeFilter = document.getElementById('modeFilter');
+
+    function getCoverForMap(mapName) {
+      const image = mapImages[mapName];
+      if (image) {
+        return `linear-gradient(135deg, rgba(35,77,158,0.22), rgba(8,15,35,0.22)), url(${image})`;
+      }
+      return 'linear-gradient(135deg, rgba(59,130,246,.28), rgba(15,23,42,.18))';
+    }
+
+    function cardTemplate(server) {
+      const cover = getCoverForMap(server.map);
+      return `
+        <article class="server-card">
+          <div class="server-cover" style="--cover:${cover}">
+            <div class="server-overlay-top">
+              <span class="chip chip-blue">${server.tier}</span>
+              <span class="chip chip-green">Online</span>
+              <span class="chip">${server.mode}</span>
+            </div>
+            <div class="server-overlay-bottom">
+              <div>
+                <div class="map-eyebrow">Текущая карта</div>
+                <div class="map-title">${server.map}</div>
+                <div class="live-pill"><span class="dot"></span>${server.online} игроков сейчас</div>
+              </div>
+              <div class="region-box">
+                <small>Регион</small>
+                <strong>${server.region}</strong>
+              </div>
+            </div>
+          </div>
+          <div class="server-body">
+            <div class="server-head">
+              <div>
+                <h4>${server.name}</h4>
+                <p>Подключение к серверу</p>
+              </div>
+              <div class="ping-box">
+                <small>Ping</small>
+                <strong>${server.ping}</strong>
+              </div>
+            </div>
+            <div class="connect-box">
+              <div>
+                <small>IP / PORT</small>
+                <strong>${server.connect}</strong>
+              </div>
+              <button class="btn" onclick="copyIp('${server.connect}')">Copy IP</button>
+            </div>
+            <div class="meta-grid">
+              <div class="meta"><div>Слоты</div><div>32 max</div></div>
+              <div class="meta"><div>Статус</div><div style="color:#86efac">Live</div></div>
+              <div class="meta"><div>Тип</div><div>KZ</div></div>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="steam://connect/${server.connect}">Подключиться</a>
+              <a class="btn" href="#">Подробнее</a>
+              <a class="btn btn-steam" href="#">Steam Login</a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderServers() {
+      const query = searchInput.value.trim().toLowerCase();
+      const tier = tierFilter.value;
+      const mode = modeFilter.value;
+      const filtered = servers.filter(server => {
+        const searchOk = !query || [server.name, server.map, server.mode, server.tier].join(' ').toLowerCase().includes(query);
+        const tierOk = tier === 'all' || server.tier === tier;
+        const modeOk = mode === 'all' || server.mode === mode;
+        return searchOk && tierOk && modeOk;
+      });
+      const tier13 = filtered.filter(s => s.tier === 'Tier 1–3');
+      const tier46 = filtered.filter(s => s.tier === 'Tier 4–6');
+      tier13List.innerHTML = tier13.length ? tier13.map(cardTemplate).join('') : '<div class="panel" style="grid-column:1/-1">Ничего не найдено в Tier 1–3.</div>';
+      tier46List.innerHTML = tier46.length ? tier46.map(cardTemplate).join('') : '<div class="panel" style="grid-column:1/-1">Ничего не найдено в Tier 4–6.</div>';
+    }
+
+    function copyIp(ip) {
+      navigator.clipboard.writeText(ip).then(() => alert('IP скопирован: ' + ip));
+    }
+
+    searchInput.addEventListener('input', renderServers);
+    tierFilter.addEventListener('change', renderServers);
+    modeFilter.addEventListener('change', renderServers);
+    renderServers();
+  </script>
+</body>
+</html>
